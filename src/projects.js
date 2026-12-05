@@ -12,6 +12,8 @@ export const projects = [
       "Intelligent Decisioning",
       "Python"
     ],
+    "homeTechnologies": ["SAS Viya", "Python"],
+    "homeLinkLabel": "View modeling case study",
     "projectUrl": "https://aabelnegash.github.io/sas-hackathon-auto-loan-credit-risk/",
     "repositoryUrl": "https://github.com/aabelnegash/sas-hackathon-auto-loan-credit-risk",
     "highlights": [
@@ -39,6 +41,8 @@ export const projects = [
       "Excel",
       "Power BI"
     ],
+    "homeTechnologies": ["SQL", "Excel", "Power BI"],
+    "homeLinkLabel": "View analysis report",
     "projectUrl": "https://aabelnegash.github.io/hospital-quality-analysis/",
     "repositoryUrl": "https://github.com/aabelnegash/hospital-quality-analysis",
     "highlights": [
@@ -84,6 +88,8 @@ export const projects = [
       "pandas",
       "GitHub Actions"
     ],
+    "homeTechnologies": ["Python / pandas", "GitHub Actions"],
+    "homeLinkLabel": "View cleaning workflow",
     "projectUrl": "https://aabelnegash.github.io/hospital-cleaning-project/",
     "repositoryUrl": "https://github.com/aabelnegash/hospital-cleaning-project",
     "highlights": [

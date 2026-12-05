@@ -130,6 +130,7 @@ export function normalizeProjects(projects) {
       throw new TypeError(`${label} featured must be true or false.`);
     }
 
+    const technologies = textList(project.technologies, `${label} technologies`);
     return {
       ...project,
       id,
@@ -139,7 +140,9 @@ export function normalizeProjects(projects) {
       projectUrl,
       repositoryUrl,
       exampleUrl: exampleLink(project.exampleUrl, `${label} exampleUrl`),
-      technologies: textList(project.technologies, `${label} technologies`),
+      technologies,
+      homeTechnologies: textList(project.homeTechnologies ?? technologies, `${label} homeTechnologies`),
+      homeLinkLabel: optionalText(project.homeLinkLabel, `${label} homeLinkLabel`, 'Project details'),
       highlights: textList(project.highlights, `${label} highlights`),
       pipeline: textList(project.pipeline, `${label} pipeline`),
       code,

@@ -37,7 +37,8 @@ function highlight(code, language = 'plaintext') {
 function projectLinks(project, compact) {
   const links = [];
   if (project.projectUrl) {
-    links.push(`<a class="project-open" href="${escapeHTML(project.projectUrl)}" target="_blank" rel="noopener">Project details <span aria-hidden="true">↗</span></a>`);
+    const label = compact ? project.homeLinkLabel : 'Project details';
+    links.push(`<a class="project-open" href="${escapeHTML(project.projectUrl)}" target="_blank" rel="noopener">${escapeHTML(label)} <span aria-hidden="true">↗</span></a>`);
   }
   if (project.repositoryUrl) {
     const label = project.projectUrl ? 'GitHub' : 'View repository';
@@ -60,8 +61,8 @@ function previewImage(project) {
 
 function overview(project, compact) {
   const summary = `<p class="project-summary">${escapeHTML(project.summary)}</p>`;
+  if (compact) return summary;
   const scope = project.scopeNote ? `<p class="project-scope">${escapeHTML(project.scopeNote)}</p>` : '';
-  if (compact) return summary + scope;
   const pipeline = project.pipeline.length ? `<div class="pipeline-path" aria-label="Project pipeline steps">${project.pipeline.map((step) => `<span>${escapeHTML(step)}</span>`).join('<i aria-hidden="true">→</i>')}</div>` : '';
   const highlights = project.highlights.length ? `<ul class="project-highlights">${project.highlights.map((item) => `<li>${escapeHTML(item)}</li>`).join('')}</ul>` : '';
   return summary + scope + pipeline + highlights + previewImage(project);
@@ -69,7 +70,8 @@ function overview(project, compact) {
 
 function projectCard(project, compact = false) {
   const hasCode = !compact && !!project.code;
-  const technologies = project.technologies.length ? `<ul class="technology-tags" aria-label="Tools used">${project.technologies.map((technology) => `<li>${escapeHTML(technology)}</li>`).join('')}</ul>` : '';
+  const tools = compact ? project.homeTechnologies : project.technologies;
+  const technologies = tools.length ? `<ul class="technology-tags" aria-label="Tools used">${tools.map((technology) => `<li>${escapeHTML(technology)}</li>`).join('')}</ul>` : '';
   const tabs = hasCode ? `<div class="project-tabs" role="tablist" aria-label="${escapeHTML(project.title)} views"><button type="button" role="tab" id="${project.id}-overview-tab" aria-controls="${project.id}-overview" aria-selected="true" tabindex="0">Overview</button><button type="button" role="tab" id="${project.id}-code-tab" aria-controls="${project.id}-code" aria-selected="false" tabindex="-1">Code preview <span aria-hidden="true">&lt;/&gt;</span></button></div>` : '';
   const panelAttributes = hasCode ? ` role="tabpanel" id="${project.id}-overview" aria-labelledby="${project.id}-overview-tab" tabindex="0"` : '';
   const code = hasCode ? `<div class="project-panel code-panel" role="tabpanel" id="${project.id}-code" aria-labelledby="${project.id}-code-tab" tabindex="0" hidden><div class="code-filename"><span>${escapeHTML(project.code.filename)}</span><a href="${escapeHTML(project.code.sourceUrl)}" target="_blank" rel="noopener">View source <span aria-hidden="true">↗</span></a></div><pre class="card-code code-scroller" tabindex="0"><code>${highlight(project.code.content, project.code.language)}</code></pre><p class="code-caption">${escapeHTML(project.code.caption)}</p></div>` : '';
