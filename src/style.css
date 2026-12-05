@@ -16,4 +16,23 @@
 @media(max-width:639px){.metric-tile{border-right:0;border-bottom:1px solid var(--line)}.metric-tile:last-child{border-bottom:0}.metric-value{margin-top:18px}.project-card--compact .project-summary{line-height:1.85}}
 @media(max-width:360px){.shell{width:calc(100% - 32px)}.site-header nav{gap:16px;font-size:11px}.home-intro h1{font-size:32px}.project-card-header,.project-card--detailed .project-card-header{padding-inline:20px}.project-panel,.project-card--detailed .project-panel{padding-inline:20px}.project-card-footer{padding-inline:20px}.profile-links a{padding-inline:14px}.profile-links a span{margin-left:15px}.project-filter button{font-size:10px}.run-controls{flex-wrap:wrap;gap:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.site-header--home .site-wordmark {
+  white-space: nowrap;
+}
+
+.wordmark-separator {
+  color: var(--muted);
+}
+
+@media (max-width: 380px) {
+  .site-header--home {
+    height: auto;
+    min-height: 70px;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding-block: 16px;
+  }
+}
+
 @media print{.site-header,.intro-actions,.site-footer,.project-filter,.project-tabs,.run-controls{display:none}body{background:white;color:black}.shell{width:100%}.home-intro,.page-intro{padding:15px 0}a,p,h1,h2,h3{color:black!important}.project-card{background:white;border-color:#aaa;break-inside:avoid}.project-card--detailed{display:block}.project-card-header{border:0!important}.project-list{gap:20px}}
